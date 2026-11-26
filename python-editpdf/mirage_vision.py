@@ -17,7 +17,16 @@ class MirageVisionAnalyzer:
         self.models_dir.mkdir(parents=True, exist_ok=True)
         local_weight = self._find_local_weight_file()
         self._configure_local_environment(local_weight)
-        self.model = cactus.Mirage()
+        try:
+            self.model = cactus.Mirage()
+        except RuntimeError:
+            # Local weights may be incompatible (wrong hash/version).
+            # Fall back to letting Cactus download the correct weights.
+            if local_weight is not None:
+                os.environ.pop("CACTUS_MIRAGE_WEIGHTS", None)
+                os.environ.pop("HF_HUB_OFFLINE", None)
+                os.environ.pop("TRANSFORMERS_OFFLINE", None)
+            self.model = cactus.Mirage()
 
     def _find_local_weight_file(self) -> Path | None:
         """Find a local weight file (.cact or .onnx) in models/ or current working directory."""
