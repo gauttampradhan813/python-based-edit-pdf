@@ -27,3 +27,6 @@ output/
 # Rust build artifacts (compiled binaries)
 pdf-to-word-cpu/rebuilder/target/
 target/
+
+# Non-Python Rust rebuilder (kept locally only)
+pdf-to-word-cpu/
