@@ -397,6 +397,8 @@ def build_page_structure(
 
     return {
         "page": page_number,
+        "page_width_px": page_w,
+        "page_height_px": page_h,
         "headers": headers,
         "footers": footers,
         "blocks": kept_blocks,

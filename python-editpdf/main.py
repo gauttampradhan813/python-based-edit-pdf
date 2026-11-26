@@ -34,6 +34,7 @@ def convert_pdf_to_docx(
                 dpi=dpi,
                 temp_dir="temp",
             )
+            page_data["_dpi"] = dpi
             builder.add_page_blocks(
                 page_data=page_data,
                 add_page_break_after=(page_num < total_pages),
