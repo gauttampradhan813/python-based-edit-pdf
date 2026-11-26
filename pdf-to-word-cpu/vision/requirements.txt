@@ -1,0 +1,27 @@
+# ============================================================
+# PDF-to-Word CPU Rebuilder — Python Vision Requirements
+# PURE CPU ONLY — no GPU, no CUDA, no cloud APIs
+# ============================================================
+
+# PDF rendering + text extraction
+PyMuPDF==1.24.5
+
+# Image processing
+Pillow>=10.3.0
+numpy>=1.26.0
+
+# ONNX Runtime — CPU execution provider ONLY
+# DO NOT install onnxruntime-gpu
+onnxruntime>=1.18.0
+
+# Model download helper (HuggingFace Hub, used only during setup)
+huggingface_hub>=0.23.0
+
+# ONNX model tools
+onnx>=1.16.0
+
+# Logging + utilities
+tqdm>=4.66.0
+
+# Optional: torch CPU only (only if needed for model export, avoid if possible)
+# torch==2.3.0+cpu  # Uncomment only if required — huge download

@@ -1,0 +1,29 @@
+
+# Brud Code workspace history
+.brud/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.env
+
+# VS Code
+.vscode/
+
+# Application temp / output
+temp/
+output/
+
+# Large model weights (use Git LFS or download separately)
+*.onnx
+*.cact
+
+# Rust build artifacts (compiled binaries)
+pdf-to-word-cpu/rebuilder/target/
+target/

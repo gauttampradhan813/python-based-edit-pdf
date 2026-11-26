@@ -1,0 +1,6 @@
+pymupdf
+python-docx
+pillow
+numpy
+cactus-compute
+onnxruntime
